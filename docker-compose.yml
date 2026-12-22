@@ -1,6 +1,5 @@
 services:
   restauranttinderfrontend:
-    container_name: restauranttinderfrontend
     build:
       context: ./frontend
       dockerfile: Dockerfile.prod
@@ -8,11 +7,12 @@ services:
       - restauranttinderbackend
     restart: unless-stopped
     networks:
-      - restauranttindernetwork
-      - proxy
+      restauranttindernetwork:
+      proxy:
+        aliases:
+          - whattoeat
 
   restauranttinderbackend:
-    container_name: restauranttinderbackend
     build:
       context: ./backend
       dockerfile: Dockerfile.prod
@@ -27,4 +27,3 @@ networks:
     driver: bridge
   proxy:
     external: true
-    name: proxy
